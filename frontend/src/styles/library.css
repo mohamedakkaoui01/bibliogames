@@ -1,12 +1,18 @@
+/* src/styles/library.css */
+
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap");
+
 :root {
-  /* --- COULEURS --- */
+  /* --- COLORS --- */
   --primary-color: #667eea;
   --secondary-color: #764ba2;
   --danger: #ff4757;
+  --success: #2ecc71;
 
-  /* Mode Clair (Défaut) */
+  /* Light Mode (Default) */
   --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   --glass-bg: rgba(255, 255, 255, 0.95);
+  --card-surface: #ffffff;
   --input-bg: #f1f5f9;
   --text-main: #2d3748;
   --text-muted: #64748b;
@@ -14,11 +20,12 @@
   --shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
 }
 
-/* Mode Sombre */
+/* Dark Mode */
 body.dark-mode {
   --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-  --glass-bg: rgba(30, 41, 59, 0.9);
-  --input-bg: #1e293b;
+  --glass-bg: rgba(30, 41, 59, 0.95);
+  --card-surface: #1e293b;
+  --input-bg: #0f172a;
   --text-main: #f8fafc;
   --text-muted: #94a3b8;
   --border-color: #334155;
@@ -36,9 +43,10 @@ body {
   color: var(--text-main);
   min-height: 100vh;
   transition: all 0.3s ease;
+  font-family: "Poppins", sans-serif;
 }
 
-/* --- AUTH PAGE (LOGIN) --- */
+/* --- AUTH PAGE (LOGIN/REGISTER) --- */
 .auth-container {
   height: 100vh;
   width: 100vw;
@@ -76,7 +84,7 @@ body {
   font-weight: 500;
 }
 
-/* --- INPUTS --- */
+/* --- GLOBAL INPUTS --- */
 .form-group {
   margin-bottom: 1.2rem;
   text-align: left;
@@ -108,16 +116,16 @@ body {
   box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
 }
 
-/* --- BOUTONS --- */
+/* --- GLOBAL BUTTONS --- */
 button {
   cursor: pointer;
   border: none;
+  font-family: inherit;
 }
 
 .btn-primary {
   width: 100%;
-  padding: 14px;
-  margin-top: 1rem;
+  padding: 12px;
   background: linear-gradient(
     135deg,
     var(--primary-color),
@@ -128,11 +136,45 @@ button {
   font-weight: 600;
   font-size: 1rem;
   transition: transform 0.2s;
+  margin-top: 10px;
 }
 
 .btn-primary:hover:not(:disabled) {
   transform: translateY(-2px);
   box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.btn-secondary {
+  padding: 8px 16px;
+  background: transparent;
+  border: 2px solid var(--primary-color);
+  color: var(--primary-color);
+  border-radius: 8px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+  background: var(--primary-color);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.btn-danger {
+  width: 100%;
+  padding: 8px;
+  background: var(--danger);
+  color: white;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-danger:hover {
+  background: #d63031;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(255, 71, 87, 0.4);
 }
 
 .btn-link {
@@ -149,18 +191,23 @@ button {
   color: var(--secondary-color);
 }
 
-/* --- MESSAGES --- */
-.error-message {
-  background: rgba(255, 71, 87, 0.1);
-  color: var(--danger);
+/* Bouton Indisponible (Stock 0) */
+.btn-disabled {
+  width: 100%;
   padding: 12px;
-  border-radius: 8px;
-  font-size: 0.9rem;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: not-allowed;
+  border: 1px solid var(--border-color);
+  background: var(--input-bg);
+  color: var(--text-muted);
+  opacity: 0.6;
+  pointer-events: none;
   margin-top: 10px;
-  border: 1px solid var(--danger);
 }
 
-/* --- LAYOUT APPLICATION (Après Login) --- */
+/* --- MAIN LAYOUT (APP) --- */
 .app-container {
   height: 100vh;
   display: flex;
@@ -188,25 +235,24 @@ button {
   font-weight: 700;
 }
 
-/* --- CORRECTION HEADER INFO (ESPACEMENT) --- */
+/* HEADER INFO SPACING FIX */
 .header-info {
   display: flex;
   align-items: center;
-  gap: 20px; /* Espace global entre les éléments */
+  gap: 20px;
 }
 
 .user-info {
   font-weight: 600;
   color: var(--text-muted);
-  margin: 0 15px; /* Marge forcée autour du nom */
+  margin: 0 15px;
 }
 
-/* Marge spécifique pour le bouton Soleil/Lune (le premier bouton) */
 .header-info button:first-child {
   margin-right: 10px;
 }
-/* ------------------------------------------- */
 
+/* --- GRID LAYOUT --- */
 .main-layout {
   display: grid;
   grid-template-columns: 2fr 1fr;
@@ -235,6 +281,16 @@ button {
   border: 1px solid var(--border-color);
 }
 
+.games-container h2,
+.return-container h2,
+.add-game-container h2 {
+  flex-shrink: 0;
+  margin-bottom: 1rem;
+  text-align: center;
+  color: var(--text-main);
+}
+
+/* --- SCROLL AREAS --- */
 .games-grid,
 .loans-list {
   overflow-y: auto;
@@ -243,6 +299,7 @@ button {
   flex-grow: 1;
 }
 
+/* --- GAMES GRID & CARDS --- */
 .games-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
@@ -251,7 +308,7 @@ button {
 }
 
 .game-card {
-  background: var(--input-bg);
+  background: var(--card-surface);
   padding: 1.2rem;
   border-radius: 16px;
   text-align: center;
@@ -265,135 +322,57 @@ button {
 .game-card:hover {
   transform: translateY(-5px);
   border-color: var(--primary-color);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
 }
 
-.btn-secondary {
-  padding: 8px 16px;
-  background: transparent;
-  border: 1px solid var(--primary-color);
-  color: var(--primary-color);
-  border-radius: 8px;
-  font-weight: 600;
-}
-.btn-secondary:hover {
-  background: var(--primary-color);
-  color: white;
+.game-card h3 {
+  font-size: 1.1rem;
+  margin: 10px 0 5px 0;
+  color: var(--text-main);
 }
 
-.btn-danger {
-  width: 100%;
-  padding: 8px;
-  background: var(--danger);
-  color: white;
-  border-radius: 8px;
-}
-
-.loan-item {
-  background: var(--input-bg);
-  padding: 1rem;
-  margin-bottom: 10px;
-  border-radius: 12px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.loan-info {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-.loan-date {
-  font-size: 0.8rem;
+.game-card .quantity {
   color: var(--text-muted);
+  margin-bottom: 10px;
 }
 
-/* Mobile */
-@media (max-width: 900px) {
-  .main-layout {
-    grid-template-columns: 1fr;
-    overflow-y: auto;
-  }
-  .app-container {
-    height: auto;
-    overflow: visible;
-  }
+.game-image {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 8px;
 }
-/* --- ACTIONS ADMIN (Boutons côte à côte) --- */
+
+/* --- ADMIN ACTION BUTTONS (ALIGNED) --- */
 .admin-actions {
   display: flex;
-  gap: 12px; /* Espace entre les deux boutons */
+  gap: 12px;
   width: 100%;
-  margin-top: 15px;
+  margin-top: 10px;
 }
 
 .admin-actions button {
-  flex: 1; /* Force les deux boutons à avoir exactement la même largeur (50/50) */
-  margin: 0; /* Enlève les marges par défaut */
-  padding: 10px; /* Hauteur identique */
+  flex: 1;
+  margin: 0;
+  padding: 10px;
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 42px; /* Hauteur fixe pour être sûr */
+  height: 42px;
 }
 
-/* --- BOUTON DANGER (SUPPR) --- */
-.btn-danger {
-  background: var(--danger);
-  color: white;
-  border-radius: 8px;
-  font-weight: 600;
-  border: none;
-  transition: all 0.3s ease; /* Animation fluide */
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-}
-
-/* L'EFFET HOVER DEMANDÉ */
-.btn-danger:hover {
-  background: #d63031; /* Devient rouge plus foncé */
-  transform: translateY(-3px); /* Monte légèrement */
-  box-shadow: 0 5px 15px rgba(255, 71, 87, 0.4); /* Ombre rouge brillante */
-}
-
-/* Mise à jour btn-secondary pour qu'il matche */
-.btn-secondary {
-  background: transparent;
-  border: 2px solid var(--primary-color);
-  color: var(--primary-color);
-  border-radius: 8px;
-  font-weight: 600;
-  transition: all 0.3s ease;
-}
-
-.btn-secondary:hover {
-  background: var(--primary-color);
-  color: white;
-  transform: translateY(-3px);
-  box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
-}
-/* --- FORMULAIRE D'EDITION (DANS LA CARTE) --- */
+/* --- EDIT FORM (INSIDE CARD) --- */
 .edit-form {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
   width: 100%;
 }
 
 .edit-form input {
-  width: 100%;
-  padding: 10px;
-  border: 1px solid var(--border-color);
+  padding: 8px;
   border-radius: 8px;
-  background: var(--input-bg); /* Important pour le Dark Mode */
-  color: var(--text-main);
-  font-size: 0.95rem;
-  outline: none;
-  transition: border-color 0.2s;
-}
-
-.edit-form input:focus {
-  border-color: var(--primary-color);
-  box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.2);
+  font-size: 0.9rem;
 }
 
 .edit-actions {
@@ -403,18 +382,79 @@ button {
 }
 
 .edit-actions button {
-  flex: 1; /* Boutons de même largeur */
+  flex: 1;
   padding: 8px;
-  font-size: 0.9rem;
-  display: flex;
-  justify-content: center;
-  align-items: center;
 }
 
-.game-image {
-  width: 100%;
-  height: 150px;
-  object-fit: cover;
-  border-radius: 8px;
+/* --- LOAN LIST ITEMS --- */
+.loan-item {
+  background: var(--card-surface);
+  padding: 1rem;
   margin-bottom: 10px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid var(--border-color);
+}
+
+.loan-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.loan-info strong {
+  color: var(--primary-color);
+  font-size: 1rem;
+}
+
+.loan-date {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* --- MESSAGES --- */
+.error-message {
+  background: rgba(255, 71, 87, 0.1);
+  color: var(--danger);
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  margin-top: 10px;
+  border: 1px solid var(--danger);
+  text-align: center;
+}
+
+.success-message {
+  background: rgba(46, 204, 113, 0.1);
+  color: var(--success);
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  margin-top: 10px;
+  border: 1px solid var(--success);
+  text-align: center;
+}
+
+.info-message {
+  background: rgba(102, 126, 234, 0.1);
+  color: var(--primary-color);
+  padding: 10px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+/* --- RESPONSIVE MOBILE --- */
+@media (max-width: 900px) {
+  .main-layout {
+    grid-template-columns: 1fr;
+    overflow-y: auto;
+  }
+  .app-container {
+    height: auto;
+    overflow: visible;
+  }
 }
